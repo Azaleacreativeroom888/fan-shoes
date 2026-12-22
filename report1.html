@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>靴の種類一覧 | 靴ノート</title>
+<meta name="description" content="有名な靴を、名前・会社・解説でまとめた一覧。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #000;
+  --text: #fff;
+  --muted: #b5b5b5;
+  --line: #2a2a2a;
+  --orange: #fa5400;
+  --blue: #2d7bff;
+  --display: "Dela Gothic One", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --body: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text); font-family: var(--body); line-height: 1.8; -webkit-text-size-adjust: 100%; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+
+.site-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 18px 5vw; border-bottom: 1px solid var(--line); }
+.logo { font-family: var(--display); font-size: 1.35rem; letter-spacing: .04em; }
+.logo span { color: var(--orange); }
+.nav { display: flex; gap: 22px; flex-wrap: wrap; }
+.nav a { font-weight: 700; padding: 4px 0; border-bottom: 3px solid transparent; }
+.nav a:hover { border-bottom-color: var(--orange); }
+.nav a[aria-current] { border-bottom-color: var(--blue); }
+
+.page-head { position: relative; overflow: hidden; padding: 64px 5vw 48px; border-bottom: 1px solid var(--line); }
+.page-head::after {
+  content: "";
+  position: absolute;
+  top: 0; right: 6vw;
+  width: 90px; height: 100%;
+  background: var(--blue);
+  transform: skewX(-24deg);
+  box-shadow: -130px 0 0 var(--blue), 130px 0 0 var(--blue);
+  opacity: .9;
+}
+.page-head h1 { position: relative; z-index: 1; font-family: var(--display); font-weight: 400; font-size: clamp(2.2rem, 6vw, 3.6rem); line-height: 1.2; }
+.page-head p { position: relative; z-index: 1; margin-top: 10px; color: var(--muted); max-width: 28em; }
+.page-head .bar { display: block; width: 72px; height: 8px; background: var(--orange); border-radius: 4px; margin-top: 18px; position: relative; z-index: 1; }
+
+.wrap { max-width: 900px; margin: 0 auto; padding: 40px 5vw 72px; }
+.list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.item { border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px 22px; background: #0d0d0d; border-top: 5px solid var(--line); }
+.item[data-company="nike"] { border-top-color: var(--orange); }
+.item[data-company="adidas"] { border-top-color: var(--blue); }
+.item h2 { font-family: var(--display); font-weight: 400; font-size: 1.3rem; line-height: 1.4; }
+.company { display: inline-block; margin: 8px 0 10px; padding: 2px 14px; border-radius: 999px; font-size: .85rem; font-weight: 700; border: 2px solid var(--muted); color: var(--muted); }
+.item[data-company="nike"] .company { border-color: var(--orange); color: var(--orange); }
+.item[data-company="adidas"] .company { border-color: var(--blue); color: var(--blue); }
+.item p.desc { color: var(--text); }
+
+.note { margin-top: 28px; color: var(--muted); font-size: .9rem; }
+.back-link { display: inline-block; margin-top: 36px; font-weight: 700; color: var(--orange); border-bottom: 2px solid var(--orange); }
+.back-link:hover { color: var(--blue); border-bottom-color: var(--blue); }
+
+.site-footer { padding: 30px 5vw 40px; color: var(--muted); font-size: .9rem; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-top: 1px solid var(--line); }
+
+@media (max-width: 720px) {
+  .page-head::after { right: -20px; opacity: .55; }
+  .list { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <a class="logo" href="index.html">靴<span>ノート</span></a>
+  <nav class="nav" aria-label="メインメニュー">
+    <a href="index.html">トップ</a>
+    <a href="blog.html">ブログ</a>
+    <a href="gallery.html" aria-current="true">ギャラリー</a>
+    <a href="about.html">このサイトについて</a>
+  </nav>
+</header>
+
+<main>
+  <section class="page-head">
+    <h1>靴の種類一覧</h1>
+    <p>有名な靴を、名前・会社・解説でまとめました。</p>
+    <span class="bar"></span>
+  </section>
+
+  <div class="wrap">
+    <!-- 追加するときは <article class="item"> ごとコピーして、名前・会社・解説を書き換えてね。
+         data-company は Nike なら nike、adidas なら adidas、それ以外は other。 -->
+    <div class="list">
+
+      <article class="item" data-company="nike">
+        <h2>エア フォース 1</h2>
+        <p class="company">会社：Nike</p>
+        <p class="desc">1982年に登場したバスケットボールシューズ。バスケットシューズとして初めてエアを入れた靴で、名前はアメリカ大統領専用機から。今は街履きの定番。</p>
+      </article>
+
+      <article class="item" data-company="nike">
+        <h2>エア マックス 1</h2>
+        <p class="company">会社：Nike</p>
+        <p class="desc">1987年登場のランニングシューズ。かかとのエアが外から見える窓がついていて、見た目もクッション性も話題になった。</p>
+      </article>
+
+      <article class="item" data-company="nike">
+        <h2>エア ジョーダン 1</h2>
+        <p class="company">会社：Nike（ジョーダンブランド）</p>
+        <p class="desc">1985年に、バスケットボール選手のマイケル・ジョーダンのために作られた靴。赤と黒の配色が有名で、ジョーダンシリーズの原点。</p>
+      </article>
+
+      <article class="item" data-company="adidas">
+        <h2>スーパースター</h2>
+        <p class="company">会社：adidas</p>
+        <p class="desc">1969年に登場したバスケットボールシューズ。貝殻のような形のゴムのつま先が特徴で、のちにヒップホップのグループにも愛された。</p>
+      </article>
+
+      <article class="item" data-company="adidas">
+        <h2>スタンスミス</h2>
+        <p class="company">会社：adidas</p>
+        <p class="desc">テニス選手のスタン・スミスの名前がついた白い革靴。かかとの緑の部分がトレードマークで、すっきりした見た目の定番。</p>
+      </article>
+
+      <article class="item" data-company="adidas">
+        <h2>サンバ</h2>
+        <p class="company">会社：adidas</p>
+        <p class="desc">1950年ごろに、凍った地面でもサッカーの練習ができるように作られた靴。細身の形と3本線で、今もふだん履きとして人気。</p>
+      </article>
+
+      <article class="item" data-company="other">
+        <h2>オールスター（チャックテイラー）</h2>
+        <p class="company">会社：Converse</p>
+        <p class="desc">1917年に登場したバスケットボール用のキャンバスシューズ。選手のチャック・テイラーの名前から「チャックテイラー」とも呼ばれる、世界中で履かれている定番。</p>
+      </article>
+
+      <article class="item" data-company="other">
+        <h2>オールドスクール</h2>
+        <p class="company">会社：Vans</p>
+        <p class="desc">1977年に登場。横に走る線（ジャズストライプ）が初めてついたモデルで、スケートボードをする人たちに愛されてきた。</p>
+      </article>
+
+      <article class="item" data-company="other">
+        <h2>574</h2>
+        <p class="company">会社：New Balance</p>
+        <p class="desc">1988年に登場した、New Balanceの定番モデル。丈夫で履きやすく、ふだん履きの靴として長く人気がある。</p>
+      </article>
+
+      <article class="item" data-company="other">
+        <h2>メキシコ 66</h2>
+        <p class="company">会社：Onitsuka Tiger</p>
+        <p class="desc">1966年に登場した日本生まれの靴。名前はメキシコオリンピックにちなんでいて、横に入った線がトレードマーク。</p>
+      </article>
+
+      <article class="item" data-company="other">
+        <h2>1460 ブーツ</h2>
+        <p class="company">会社：Dr. Martens</p>
+        <p class="desc">1960年4月1日に発売された8ホールのブーツ。名前の1460は発売日から。空気の入ったクッションソールで、パンクやロックの人たちにも愛された。</p>
+      </article>
+
+      <article class="item" data-company="other">
+        <h2>アリゾナ</h2>
+        <p class="company">会社：Birkenstock</p>
+        <p class="desc">1973年に登場したサンダル。足の形に沿うコルクの土台が特徴で、歩きやすさで知られている。</p>
+      </article>
+
+    </div>
+
+    <p class="note">発売年などは、あとで見直して直してね。靴を増やしたいときは、上のコメントの手順でコピーして足せるよ。</p>
+    <a class="back-link" href="gallery.html">← ギャラリーに戻る</a>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <span>&copy; 2026 靴ノート</span>
+  <span><a href="index.html">トップ</a> / <a href="blog.html">ブログ</a> / <a href="gallery.html">ギャラリー</a> / <a href="about.html">このサイトについて</a></span>
+</footer>
+
+</body>
+</html>

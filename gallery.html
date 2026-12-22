@@ -48,6 +48,28 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--blue); outline-
 .page-head p { position: relative; z-index: 1; margin-top: 10px; color: var(--muted); max-width: 28em; }
 .page-head .bar { display: block; width: 72px; height: 8px; background: var(--orange); border-radius: 4px; margin-top: 18px; position: relative; z-index: 1; }
 
+/* リンクボックス */
+.link-box-wrap { padding: 36px 5vw 0; }
+.link-box {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  max-width: 640px;
+  padding: 20px 24px;
+  border: 1px solid var(--line);
+  border-left: 6px solid var(--orange);
+  border-radius: 14px;
+  background: #0d0d0d;
+  transition: transform .15s, border-color .15s;
+}
+.link-box:hover { transform: translateY(-2px); border-color: var(--blue); border-left-color: var(--blue); }
+.link-box-icon { font-size: 2rem; flex-shrink: 0; }
+.link-box-text { flex: 1; min-width: 0; }
+.link-box-title { display: block; font-family: var(--display); font-size: 1.25rem; line-height: 1.4; }
+.link-box-desc { display: block; margin-top: 4px; font-size: .9rem; color: var(--muted); line-height: 1.6; }
+.link-box-arrow { font-size: 1.6rem; color: var(--orange); flex-shrink: 0; }
+.link-box:hover .link-box-arrow { color: var(--blue); }
+
 /* 絞り込み */
 .filters { display: flex; gap: 10px; flex-wrap: wrap; padding: 32px 5vw 0; }
 .filter {
@@ -113,6 +135,17 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--blue); outline-
     <p>靴をテーマに描いた漫画とイラストを並べています。</p>
     <span class="bar"></span>
   </section>
+
+  <div class="link-box-wrap">
+    <a class="link-box" href="report1.html">
+      <span class="link-box-icon" aria-hidden="true">👟</span>
+      <span class="link-box-text">
+        <span class="link-box-title">靴の種類一覧</span>
+        <span class="link-box-desc">スニーカー、革靴、ブーツなど、靴の種類をまとめたページです。</span>
+      </span>
+      <span class="link-box-arrow" aria-hidden="true">›</span>
+    </a>
+  </div>
 
   <div class="filters" role="group" aria-label="作品の種類で絞り込む">
     <button class="filter" type="button" data-filter="all" aria-pressed="true">すべて</button>
